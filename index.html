@@ -121,8 +121,20 @@ button{font:inherit;color:inherit;cursor:pointer}
   .gacts{display:flex;gap:10px;margin-top:22px}.gacts span{border:1px solid #c4c7c5;border-radius:99px;padding:8px 18px;font-size:14px;color:#444746}
 
   .glist{background:#fff;display:flex;flex-direction:column}
+  .fl{display:flex;justify-content:space-between;width:100%;border:0;background:none;font:inherit;font-size:14px;color:#1f1f1f;padding:8px 14px;border-radius:16px;cursor:pointer;text-align:left}
+  .fl.on2{background:#d3e3fd;font-weight:700}
+  .lbls{display:none;flex-direction:column;gap:6px;padding:10px 14px;font-size:13.5px;color:#444746}
+  #inbox #flist2{display:block;padding:0}
+  #inbox.drawer .lbl{display:flex;justify-content:space-between;margin:20px 14px 0;font-weight:600;font-size:15px}
+  #inbox.drawer .cmp{display:inline-flex;align-items:center;gap:10px;background:#c2e7ff;border-radius:16px;padding:14px 20px;font-weight:600;margin:4px 0 14px}
+  #ham{border:0;background:none;font-size:20px;color:#444746;padding:6px 8px;margin-left:-8px}
+  .dback{display:none}
+  #inbox.drawer .side{display:block;position:fixed;top:0;bottom:0;left:0;width:280px;background:#fff;z-index:70;padding:16px 10px;box-shadow:4px 0 30px #0003;overflow:auto}
+  #inbox.drawer .dback{display:block;position:fixed;inset:0;background:#0006;z-index:69}
+  #inbox.drawer .lbls,#inbox.drawer .lbl{display:flex}
+  @media (min-width:900px){.lbls{display:flex}#ham{display:none}}
   [hidden]{display:none!important}
-  .glist .msrch,.glist .mlab,.glist .gl-tools{order:-2}.glist .gr[data-i="1"]{order:-1}
+  
   .gr{cursor:pointer}.gr:hover{background:#f5f7fb}
   .fake{display:inline-block;background:#1a73e8;color:#fff;border-radius:6px;padding:8px 16px;cursor:pointer}
   .gatts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.gatts .att{background:#fff;cursor:pointer;font:inherit;font-size:13px}
@@ -176,10 +188,11 @@ button{font:inherit;color:inherit;cursor:pointer}
    .ginv{max-width:560px}
   }
   </style>
-  <div class="gtop" dir="ltr"><span class="logo"><i>✉</i>Mail</span><span class="srch">🔍&nbsp;&nbsp;Search mail</span><span class="me">R</span></div>
-  <div class="side" dir="ltr"><span class="cmp">✏️ Compose</span><div class="on2"><span>📥 Inbox</span><span>4</span></div><div><span>☆ Starred</span></div><div><span>🕒 Snoozed</span></div><div><span>➤ Sent</span></div><div><span>📝 Drafts</span><span>2</span></div><div><span>🏷️ Categories</span></div><div><span>⌄ More</span></div><p class="lbl">Labels <span>+</span></p></div>
+  <div class="gtop" dir="ltr"><span class="logo"><i>✉</i>Mail</span><span class="srch">🔍&nbsp;&nbsp;Search mail</span><span class="me">Y</span></div>
+  <div class="side" id="side" dir="ltr"><span class="cmp">✏️ Compose</span><div id="flist2"></div><p class="lbl">Labels <span>+</span></p><div class="lbls"><span>🟥 Confidential</span><span>🟩 Nexora (Client)</span><span>🟦 Marketing</span></div></div>
+  <div class="dback" id="dback"></div>
   <div class="gwrap">
-<div class="glist" id="glist" dir="ltr"><div class="msrch">☰&nbsp;&nbsp;Search in mail<span>R</span></div><div class="mlab">Primary</div><div class="gl-tools">☐ ▾ &nbsp;&nbsp; ↻ &nbsp;&nbsp; ⋮<span>1–50 of 412</span></div><div data-i="0" class="gr un go" id=go1><span class="ck">☐</span><span class="gst">☆</span><span class="imp">❯</span><span class="av" style="background:hsl(0 45% 45%)">C</span><span class="snd">CFO Office · Nexora</span><span class="sub"><span class='lb cf'>Confidential</span><b dir="auto">دعوة: مراجعة ميزانية الربع الرابع · سري</b><span class="sn" dir="auto"> - نذكّركم باجتماع مراجعة الميزانية اليوم…</span></span><span class="tm"><span class="tRecvS"></span></span><div class=atts><span class='att cal'>📅 Q4 Budget Review</span></div></div><div data-i="1" class="gr un " ><span class="ck">☐</span><span class="gst">☆</span><span class="imp">❯</span><span class="av" style="background:hsl(47 45% 45%)">F</span><span class="snd">Fahad Alharbi</span><span class="sub"><b dir="auto">شفت الإيميل اللي وصلنا من نكسورا؟ 😳</b><span class="sn" dir="auto"> - انرسل لقائمة الموردين بالغلط…</span></span><span class="tm"><span class="tRecvS2"></span></span></div><div data-i="2" class="gr  " ><span class="ck">☐</span><span class="gst">☆</span><span class="imp">❯</span><span class="av" style="background:hsl(94 45% 45%)">M</span><span class="snd">Marketing Team</span><span class="sub"><span class='lb'>Internal Use</span><b dir="auto">Campaign Q1 – weekly status</b><span class="sn" dir="auto"> - Please update your tasks before Sunday…</span></span><span class="tm"><span class="ago" data-h="3"></span></span><div class=atts><span class='att'>📗 Q1_Campaign_Plan.xlsx</span></div></div><div data-i="3" class="gr  " ><span class="ck">☐</span><span class="gst">☆</span><span class="imp">❯</span><span class="av" style="background:hsl(141 45% 45%)">I</span><span class="snd">IT Support</span><span class="sub"><b dir="auto">Mandatory password reset</b><span class="sn" dir="auto"> - Please update your password before Thursday…</span></span><span class="tm"><span class="ago" data-h="26"></span></span></div><div data-i="4" class="gr un " ><span class="ck">☐</span><span class="gst">☆</span><span class="imp">❯</span><span class="av" style="background:hsl(188 45% 45%)">A</span><span class="snd">Abdulrahman (Manager) <small>2</small></span><span class="sub"><b dir="auto">اجتماع الفريق بكرة الساعة ٩</b><span class="sn" dir="auto"> - لا تنسى تجيب عرض الحملة…</span></span><span class="tm"><span class="ago" data-h="29"></span></span></div><div data-i="5" class="gr  " ><span class="ck">☐</span><span class="gst">☆</span><span class="imp">❯</span><span class="av" style="background:hsl(235 45% 45%)">H</span><span class="snd">HR Team</span><span class="sub"><b dir="auto">مسير الرواتب: قسيمة راتب نوفمبر</b><span class="sn" dir="auto"> - قسيمة راتبك متاحة الآن في البوابة…</span></span><span class="tm"><span class="ago" data-h="74"></span></span></div><div data-i="6" class="gr  " ><span class="ck">☐</span><span class="gst">☆</span><span class="imp">❯</span><span class="av" style="background:hsl(282 45% 45%)">F</span><span class="snd">Facilities</span><span class="sub"><b dir="auto">صيانة المكيفات في الدور الثالث</b><span class="sn" dir="auto"> - بتكون الصيانة يوم الخميس…</span></span><span class="tm"><span class="ago" data-h="98"></span></span></div><div data-i="7" class="gr  " ><span class="ck">☐</span><span class="gst">☆</span><span class="imp">❯</span><span class="av" style="background:hsl(329 45% 45%)">T</span><span class="snd">Training Platform</span><span class="sub"><b dir="auto">Complete your Security Awareness course</b><span class="sn" dir="auto"> - You are 23 days overdue 😅…</span></span><span class="tm"><span class="ago" data-h="146"></span></span></div></div>
+<div class="glist" id="glist" dir="ltr"><div class="msrch"><button id="ham" aria-label="القائمة">☰</button>&nbsp;Search in mail<span>Y</span></div><div class="mlab" id="flabel">Primary</div><div class="gl-tools">☐ ▾ &nbsp;&nbsp; ↻ &nbsp;&nbsp; ⋮<span id="gcount">1–50 of 412</span></div><div id="grows"></div></div>
   <div class="gread" id="gview" dir="rtl" hidden><div class="gm-bar"><span class="gback">→</span><span>🗄️ 🗑️ ✉️ ⋮</span></div><div class="gm" id="gvb"></div></div>
   <div class="gdoc" id="gdoc" hidden><div class="gdin"><div class="gdh"><b id="gdt"></b><button id="gdx">✕</button></div><div id="gdb" dir="rtl"></div></div></div>
   <div class="gread" id="gread" dir="rtl" hidden>
@@ -230,7 +243,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="faces"><span style="background:#c0392b">ف</span><span style="background:#8e44ad">س</span><span style="background:#16a085">خ</span><span style="background:#d35400">م</span>&nbsp;&nbsp;&nbsp; فيصل وسارة و١٠ غيرهم في الاجتماع</div>
     <button class="big" id="go">انضم الآن</button>
   </div>
-  <p class="tiny">بتنضم كـ «ضيف (iPhone)» · الأسماء والجهات خيالية</p>
+  <p class="tiny">بتنضم كـ«ضيف» · الأسماء والجهات خيالية</p>
 </section>
 
 <style>
@@ -300,9 +313,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #meet .main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:4px 10px 8px;justify-content:flex-start}
 #meet .sharebar{padding:0;font-size:12px}
 #meet .cc{margin:0 auto}
-.feed{flex:1;min-height:70px;background:#13161c;border:1px solid #20242d;border-radius:12px;padding:8px 10px;text-align:start;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;color:#e6e9ef}
-.feed .fh{font-size:11.5px;color:#8a93a3;margin-bottom:auto}
-#fl div{font-size:13.5px;padding:2px 0;animation:dn .3s}#fl b{font-weight:600;margin-inline-end:4px}
+.feed{flex:1;min-height:70px;background:#13161c;border:1px solid #20242d;border-radius:12px;padding:8px 10px;text-align:start;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;color:#e6e9ef}
+.feed .fh{font-size:11.5px;color:#8a93a3;margin-bottom:6px}
+#meet .feed{background:none;border:0;padding:0}#fl{display:flex;flex-direction:column;align-items:flex-start;gap:6px}#fl div{font-size:13.5px;padding:6px 11px;background:#1c2029;border:1px solid #2a303c;border-radius:14px;max-width:92%;animation:dn .3s;transition:opacity .4s}#fl div.out{opacity:0}#fl b{font-weight:600;margin-inline-end:4px}
 .cprev{position:absolute;bottom:74px;inset-inline:12px;background:#1e222b;border:1px solid #2f3644;color:#e6e9ef;border-radius:12px;padding:8px 12px;font-size:14px;text-align:start;z-index:12;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.cprev.on{opacity:1;transform:none;pointer-events:auto}
 .rx{position:absolute;bottom:64px;inset-inline:0;margin:auto;width:max-content;display:none;gap:4px;background:#232834;border-radius:99px;padding:6px 10px;z-index:15}
 .rx.on{display:flex}.rx button{background:none;border:0;font-size:24px;min-width:40px;min-height:40px}
@@ -320,7 +333,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="sharebar"><span>🖥️ فيصل يعرض شاشته</span><span>👥 ١٢</span></div>
     <div class="stage" id="stage"><div class="mbar"><span>Keynote</span><span id="mclk"></span></div><div class="view" id="view"></div></div>
     <div class="cc" id="cc"></div>
-    <button class="feed" id="feed" aria-label="الدردشة"><span class="fh">💬 الدردشة</span><div id="fl"></div></button>
+    <button class="feed" id="feed" aria-label="الدردشة"><div id="fl"></div></button>
   </div>
   <button class="cprev" id="cprev"></button>
   <div class="rx" id="rx"><button>👍</button><button>😂</button><button>😬</button><button>👀</button><button>🙈</button></div>
@@ -382,7 +395,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"⌄";color:
   <ul class="tips">
     <h4>كيف ما يصير هذا في اجتماعك</h4>
     <li><i>📧</i>تأكد من المستلمين قبل ما ترسل أي دعوة.</li>
-    <li><i>🚪</i>فعّل غرفة الانتظار، ولا تدخّل «ضيف» ما تعرفه.</li>
+    <li><i>🚪</i>فعّل غرفة الانتظار، ولا تدخّل أي اسم ما تعرفه.</li>
     <li><i>🪟</i>شارك نافذة وحدة، مو الشاشة كاملة.</li>
     <li><i>🔕</i>فعّل «عدم الإزعاج» وأوقف المشاركة قبل ما تقوم.</li>
   </ul>
@@ -449,10 +462,10 @@ const TL=[
  [21.2,()=>cc("فيصل","يا جماعة، دقيقتين وراجع، لا أحد يطلع","f5")],
  [24.5,()=>{cc("","");chair();away(true)}],
  [26.6,()=>{chat("سارة","فيصل، احنا نشوف شاشتك! 😬");clip("s1")}],
- [29,()=>notif("otp","رسائل · iPhone فيصل","بنك الراية: رمز التحقق 4816 لتحويل 18,500 ريال. لا تشاركه.",6)],
- [33,()=>{chat("خالد","أحد يدق عليه!");clip("k1")}],
+ [29,()=>notif("otp","رسائل · iPhone فيصل","بنك الراية: رمز التحقق 4816 لتحويل 18,500 ريال. لا تشاركه.",7)],
+ [35.2,()=>{chat("خالد","أحد يدق عليه!");clip("k1")}],
  [36.5,()=>notif("wa","واتساب · أم سلطان ❤️","لا تنسى موعد سلطان بالمستشفى الساعة ٥",5)],
- [40.2,()=>{chat("منى","وش هالرمز اللي طلع 👀");clip("m1")}],
+ [31.6,()=>{chat("منى","وش هالرمز اللي طلع 👀");clip("m1")}],
  [43,()=>notif("vpn","تقنية المعلومات","كلمة مرور VPN المؤقتة: Nx#7741 · تنتهي الليلة",5)],
  [47.5,()=>{chat("خالد","ترى التسجيل شغّال! 🙈");clip("k2")}],
  [51,()=>notif("trip","التقويم","رحلة لندن · الخميس ٢:٤٠ فجرًا · مقعد 3A",4.5)],
@@ -465,15 +478,13 @@ const TL=[
  [23,()=>chat("ريم","تمام نستناك")],
  [28.2,()=>chat("نواف","😂😂😂")],
  [30.8,()=>chat("ماجد","ما عندي صلاحية أوقف مشاركته")],
- [35,()=>chat("ريم","فيصل؟؟ 👀")],
- [38.6,()=>chat("عبدالله","يا جماعة لا أحد يصوّر، هذا لازم يتبلّغ عنه")],
+ [38.2,()=>chat("ريم","فيصل؟؟ 👀")],
+ [40.6,()=>chat("عبدالله","يا جماعة لا أحد يصوّر، هذا لازم يتبلّغ عنه")],
  [45.2,()=>chat("Mohammed K.","Is the meeting paused? 👋")],
- [49.2,()=>chat("منى","مين «ضيف (iPhone)»؟ 🤔")],
- [53.6,()=>chat("ريم","أكيد أحد من الفريق")],
  [60.6,()=>chat("نواف","أسمع صوت باب… جا")],
  [69,()=>end()]
 ];
-const PPL=[["فيصل القحطاني","المضيف · المدير المالي","f.alqahtani@nexora.example · ‎+966 55 214 7781","#c0392b"],["سارة الدوسري","مديرة التخطيط","s.aldosari@nexora.example","#8e44ad"],["خالد العتيبي","محلل مالي أول","k.alotaibi@nexora.example","#16a085"],["منى الشهري","محاسبة","m.alshehri@nexora.example","#d35400"],["عبدالله الزهراني","المراجعة الداخلية","a.alzahrani@nexora.example","#2c7be5"],["ريم الحربي","الخزينة","r.alharbi@nexora.example","#b7950b"],["نواف السبيعي","المشتريات","n.alsubaie@nexora.example","#117a65"],["هيفاء العنزي","الموارد البشرية","h.alanazi@nexora.example","#a04000"],["ماجد الشمري","تقنية المعلومات","m.alshammari@nexora.example","#5d6d7e"],["Mohammed K.","مدقق خارجي","mk@audit-partner.example","#6c3483"],["هاتف 05xx xxx 391","انضم بالاتصال","—","#566573"],["ضيف (iPhone)","انضم عبر الرابط · من خارج الشركة","هذا أنت. من شركة ثانية، ومحد سألك مين أنت.","#3d7bff"]];
+const PPL=[["فيصل القحطاني","المضيف · المدير المالي","f.alqahtani@nexora.example · ‎+966 55 214 7781","#c0392b"],["سارة الدوسري","مديرة التخطيط","s.aldosari@nexora.example","#8e44ad"],["خالد العتيبي","محلل مالي أول","k.alotaibi@nexora.example","#16a085"],["منى الشهري","محاسبة","m.alshehri@nexora.example","#d35400"],["عبدالله الزهراني","المراجعة الداخلية","a.alzahrani@nexora.example","#2c7be5"],["ريم الحربي","الخزينة","r.alharbi@nexora.example","#b7950b"],["نواف السبيعي","المشتريات","n.alsubaie@nexora.example","#117a65"],["هيفاء العنزي","الموارد البشرية","h.alanazi@nexora.example","#a04000"],["ماجد الشمري","تقنية المعلومات","m.alshammari@nexora.example","#5d6d7e"],["Mohammed K.","مدقق خارجي","mk@audit-partner.example","#6c3483"],["هاتف 05xx xxx 391","انضم بالاتصال","—","#566573"],["ضيف","انضم عبر الرابط","هذا أنت. ضيف من شركة ثانية بين ١٢ شخص، ومحد انتبه لك.","#3d7bff"]];
 const FILES=[
  ["xlsx","#1f7a46","الميزانية_Q4_نهائي.xlsx","شاركه خالد · قبل ١٢ دقيقة","budget",`<table><tr><th>البند</th><th>المخطط</th><th>الفعلي</th></tr><tr><td>الرواتب</td><td>41.2M</td><td>43.9M</td></tr><tr><td>الاستشارات</td><td>6.5M</td><td>9.1M</td></tr><tr><td>صفقة مدار (محجوز)</td><td>—</td><td>340M</td></tr><tr><td>التسويق</td><td>4.0M</td><td>3.2M</td></tr></table><p style="color:#a00;font-size:12px">⚠ لا يُشارك خارج الإدارة المالية</p>`],
  ["pdf","#e0383e","عرض_مدار_مسودة.pdf","شاركته سارة · قبل ٩ دقائق","deal2",`<p><b style="color:#c00">سري للغاية</b></p><p>عرض استحواذ نكسورا القابضة على مدار للتقنية<br>القيمة: <b>340 مليون ريال</b><br>التوقيع المتوقع: الأحد · الإعلان: ١٥ يناير</p>`],
@@ -514,7 +525,7 @@ let ccT=null;function cc(who,m,id){$("#cc").textContent=m?who+": "+m:"";if(m&&id
 function away(v){$("#self").classList.toggle("away",v);$("#selfn").textContent=v?"فيصل · خارج":"فيصل"}
 function prev(who,m){const p=$("#cprev");p.innerHTML=`<b style="color:${C[who]||"#ccc"}">${who}:</b> ${esc(m)}`;p.classList.add("on");clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove("on"),3200)}
 function chat(who,m,mine){const d=document.createElement("div");if(mine)d.className="mine";d.innerHTML=`<b style="color:${C[who]}">${who}:</b>${esc(m)}`;$("#msgs").append(d);$("#msgs").scrollTop=1e5;
- {const f=document.createElement("div");f.innerHTML=`<b style="color:${C[who]||"#ccc"}">${who}:</b>${esc(m)}`;$("#fl").append(f);while($("#fl").children.length>4)$("#fl").firstChild.remove();const tl=document.querySelector(`.tile[data-n="${who}"]`);if(tl){tl.classList.add("talk");setTimeout(()=>tl.classList.remove("talk"),2200)}}
+ {const f=document.createElement("div");f.innerHTML=`<b style="color:${C[who]||"#ccc"}">${who}:</b>${esc(m)}`;$("#fl").append(f);setTimeout(()=>{f.classList.add("out");setTimeout(()=>f.remove(),400)},6500);while($("#fl").children.length>3)$("#fl").firstChild.remove();const tl=document.querySelector(`.tile[data-n="${who}"]`);if(tl){tl.classList.add("talk");setTimeout(()=>tl.classList.remove("talk"),2200)}}
  if(!$("#sheet").classList.contains("on")&&!mine){unread++;$("#bdg").textContent=unread;tone(700,.09,.03)}}
 function notif(id,from,text,ttl){const n=document.createElement("div");n.className="nt";n.innerHTML=`<b>${from}</b>${text}`;$("#stage").append(n);seen(id);tone(1046,.12,.04);setTimeout(()=>tone(1318,.15,.035),110);setTimeout(()=>n.remove(),ttl*1000)}
 function tick(){t=Math.floor(el());const m=14*60+2+t;$("#el").textContent=Math.floor(m/60)+":"+String(m%60).padStart(2,"0")}
@@ -553,26 +564,62 @@ $("#bfiles").onclick=()=>openSheet("#sf");
 $("#brx").onclick=()=>$("#rx").classList.toggle("on");
 $("#rx").onclick=e=>{if(e.target.tagName!=="BUTTON")return;const r=document.createElement("div");r.className="react";r.style.insetInlineEnd=(20+Math.random()*40)+"%";r.textContent=e.target.textContent;$("#main").append(r);setTimeout(()=>r.remove(),2300);$("#rx").classList.remove("on")};
 $("#bleave").onclick=()=>{if(!ended){ended=true;t=Math.floor(el());stopAll();reveal()}};
-document.querySelectorAll(".nb").forEach(n=>n.onclick=()=>{tone(440,.08);show("#inbox");scrollTo(0,0)});{const d=new Date();$("#ld").textContent=d.toLocaleDateString("ar-SA",{weekday:"long",day:"numeric",month:"long"})}$("#go1").onclick=()=>{$("#go1").classList.remove("un");$("#glist").hidden=true;$("#gread").hidden=false;topNow();requestAnimationFrame(topNow);const ap=document.getElementById("app");if(ap)ap.scrollTop=0;scrollTo(0,0)};
-const MAILS=[null,
- {f:"Fahad Alharbi",e:"f.alharbi@rowad.example",t:"الآن",s:"شفت الإيميل اللي وصلنا من نكسورا؟ 😳",b:`<p>هلا،</p><p>وصلنا إيميل من مكتب المدير المالي حق <b>نكسورا</b> (عميلنا)، شكله انرسل لقائمة <b>الموردين</b> كلها بالغلط بدل فريق المالية عندهم 😳</p><p>مكتوب عليه سري، وفيه رابط اجتماعهم الحين. تتوقع أحد بيدخل؟ 👀</p>`},
- {f:"Marketing Team",e:"marketing@rowad.example",t:AGO(3),s:"Campaign Q1 – weekly status",lb:"Internal Use",b:`<p>Hi team,</p><p>Please update your tasks in the Q1 campaign plan before Sunday.</p><p>Thanks,<br>Marketing Team</p>`,dir:"ltr",att:[["📗","Q1_Campaign_Plan.xlsx",`<table><tr><th>المهمة</th><th>المسؤول</th><th>الحالة</th></tr><tr><td>تصميم الحملة</td><td>أنت</td><td>جاري</td></tr><tr><td>المحتوى</td><td>فهد</td><td>منجز</td></tr><tr><td>الإطلاق</td><td>عبدالرحمن</td><td>يناير</td></tr></table>`]]},
- {f:"IT Support",e:"it-support@rowad-helpdesk.example",t:AGO(26),s:"Mandatory password reset",b:`<p>Dear user,</p><p>As part of our security update, all employees must reset their password before <b>Thursday</b>.</p><p><span class="fake">Reset password</span></p><p style="color:#5f6368;font-size:13px">IT Support</p>`,dir:"ltr"},
- {f:"Abdulrahman (Manager)",e:"abdulrahman@rowad.example",t:AGO(29),s:"اجتماع الفريق بكرة الساعة ٩",b:`<p>صباح الخير،</p><p>بكرة الساعة ٩ عندنا اجتماع الفريق، لا تنسى تجيب عرض الحملة المحدّث.</p><p>وتأكد إن الملفات اللي بتعرضها ما فيها أي معلومات داخلية 👍</p>`},
- {f:"HR Team",e:"hr@rowad.example",t:AGO(74),s:"مسير الرواتب: قسيمة راتب نوفمبر",b:`<p>الزميل العزيز،</p><p>قسيمة راتبك لشهر نوفمبر متاحة الآن في بوابة الموظفين.</p><p><span class="fake">بوابة الموظفين</span></p><p style="color:#5f6368;font-size:13px">فريق الموارد البشرية · رواد للحلول</p>`},
- {f:"Facilities",e:"facilities@rowad.example",t:AGO(98),s:"صيانة المكيفات في الدور الثالث",b:`<p>الزملاء الكرام،</p><p>بتكون فيه صيانة للمكيفات في الدور الثالث يوم الخميس من ٨ إلى ١٢ الظهر.</p><p>نعتذر عن الإزعاج.</p>`},
- {f:"Training Platform",e:"lms@rowad.example",t:AGO(146),s:"Complete your Security Awareness course",b:`<p>Hi,</p><p>You are <b>23 days overdue</b> on the mandatory course:</p><p><b>“Safe Meetings: screen sharing, invites & notifications”</b></p><p><span class="fake">Start course</span></p>`,dir:"ltr"}
+document.querySelectorAll(".nb").forEach(n=>n.onclick=()=>{tone(440,.08);show("#inbox");scrollTo(0,0)});{const d=new Date();$("#ld").textContent=d.toLocaleDateString("ar-SA",{weekday:"long",day:"numeric",month:"long"})}
+const ME="Yazeed Alqarni";
+const L=[
+ ["fahad","inbox",1/60,1,0,"Fahad Alharbi","f.alharbi@rowad.example","شفت الإيميل اللي وصلنا من نكسورا؟ 😳","انرسل لقائمة الموردين بالغلط…","",`<p>هلا يزيد،</p><p>وصلنا إيميل من مكتب المدير المالي حق <b>نكسورا</b> (عميلنا)، شكله انرسل لقائمة <b>الموردين</b> كلها بالغلط بدل فريق المالية عندهم 😳</p><p>مكتوب عليه سري، وفيه رابط اجتماعهم الحين. تتوقع أحد بيدخل؟ 👀</p>`],
+ ["inv","inbox",2/60,1,1,"CFO Office · Nexora","cfo.office@nexora.example","دعوة: مراجعة ميزانية الربع الرابع · سري","نذكّركم باجتماع مراجعة الميزانية اليوم…","Confidential"],
+ ["mkt","inbox",3,0,0,"Marketing Team","marketing@rowad.example","Campaign Q1 – weekly status","Please update your tasks before Sunday…","Internal Use",`<p>Hi team,</p><p>Please update your tasks in the Q1 campaign plan before Sunday.</p><p>Thanks,<br>Marketing Team</p>`,"ltr",[["📗","Q1_Campaign_Plan.xlsx",`<table><tr><th>المهمة</th><th>المسؤول</th><th>الحالة</th></tr><tr><td>تصميم الحملة</td><td>يزيد</td><td>جاري</td></tr><tr><td>المحتوى</td><td>فهد</td><td>منجز</td></tr><tr><td>الإطلاق</td><td>عبدالرحمن</td><td>يناير</td></tr></table>`]]],
+ ["noura","inbox",4,1,1,"Noura (Design)","n.alsaud@rowad.example","تصاميم حملة يناير جاهزة 🎨","أرفقت لك النسخة الأولى من التصاميم…","",`<p>هلا يزيد،</p><p>أرفقت لك النسخة الأولى من تصاميم حملة يناير، قولي رأيك قبل بكرة 🙏</p>`,"rtl",[["🖼️","Jan_Campaign_v1.png",`<div style="height:160px;border-radius:10px;background:linear-gradient(135deg,#3d7bff,#8e44ad);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700">حملة يناير</div>`]]],
+ ["mention","inbox",5,0,0,"Chat Notifications","noreply@chat.rowad.example","Abdulrahman mentioned you in #marketing","@Yazeed can you share the latest numbers?","",`<p><b>Abdulrahman</b> mentioned you in <b>#marketing</b>:</p><p style="background:#f1f3f4;padding:10px;border-radius:8px">@Yazeed can you share the latest campaign numbers before the client call?</p>`,"ltr"],
+ ["exp","inbox",7,0,0,"Finance · Rowad","finance@rowad.example","تمت الموافقة على مطالبة المصاريف #2291","مبلغ 1,240 ريال بيضاف مع الراتب…","",`<p>عزيزي يزيد،</p><p>تمت الموافقة على مطالبة المصاريف رقم <b>#2291</b> بمبلغ <b>1,240 ريال</b>، وبتضاف مع راتب هذا الشهر.</p>`],
+ ["it","inbox",26,0,0,"IT Support","it-support@rowad-helpdesk.example","Mandatory password reset","Please update your password before Thursday…","",`<p>Dear user,</p><p>As part of our security update, all employees must reset their password before <b>Thursday</b>.</p><p><span class="fake">Reset password</span></p><p style="color:#5f6368;font-size:13px">IT Support</p>`,"ltr"],
+ ["mgr","inbox",29,1,1,"Abdulrahman (Manager)","abdulrahman@rowad.example","اجتماع الفريق بكرة الساعة ٩","لا تنسى تجيب عرض الحملة…","",`<p>صباح الخير يزيد،</p><p>بكرة الساعة ٩ عندنا اجتماع الفريق، لا تنسى تجيب عرض الحملة المحدّث.</p><p>وتأكد إن الملفات اللي بتعرضها ما فيها أي معلومات داخلية 👍</p>`],
+ ["po","inbox",33,0,0,"Nexora Procurement","procurement@nexora.example","PO #4471 approved","Your purchase order has been approved…","Nexora (Client)",`<p>Dear Supplier,</p><p>Your purchase order <b>#4471</b> has been approved. Please find it attached.</p><p>Nexora Procurement</p>`,"ltr",[["📕","PO_4471.pdf",`<p><b>Purchase Order #4471</b></p><p>Supplier: Rowad Solutions<br>Amount: 86,500 SAR<br>Status: Approved</p>`]]],
+ ["cal","inbox",50,0,0,"Calendar","calendar@rowad.example","Invitation: 1:1 Yazeed / Abdulrahman","Weekly · Tuesdays 10:00 AM…","",`<p><b>1:1 Yazeed / Abdulrahman</b></p><p>Weekly on Tuesdays · 10:00 – 10:30 AM<br>Meeting room 3B</p>`,"ltr"],
+ ["hr","inbox",74,0,0,"HR Team","hr@rowad.example","مسير الرواتب: قسيمة راتب نوفمبر","قسيمة راتبك متاحة الآن في البوابة…","",`<p>الزميل العزيز،</p><p>قسيمة راتبك لشهر نوفمبر متاحة الآن في بوابة الموظفين.</p><p><span class="fake">بوابة الموظفين</span></p><p style="color:#5f6368;font-size:13px">فريق الموارد البشرية · رواد للحلول</p>`],
+ ["legal","inbox",80,0,0,"Legal Team","legal@rowad.example","NDA – Nexora (signed)","Attached the signed NDA with Nexora…","Nexora (Client)",`<p>Hi Yazeed,</p><p>Attached the signed NDA with Nexora. Reminder: anything you see from the client stays confidential.</p>`,"ltr",[["📕","NDA_Nexora_signed.pdf",`<p><b>Non-Disclosure Agreement</b></p><p>Rowad Solutions ↔ Nexora Holding<br>Status: Signed<br>Confidential information must not be shared or used.</p>`]]],
+ ["sec","inbox",96,0,0,"Security Team","security@rowad.example","نتائج محاكاة التصيّد 😅","٣٨٪ من الموظفين ضغطوا الرابط…","",`<p>الزملاء الأعزاء،</p><p>في محاكاة التصيّد الأخيرة، <b>٣٨٪</b> من الموظفين ضغطوا على الرابط، و<b>١٢٪</b> أدخلوا كلمة المرور 😬</p><p>تذكير: تحقق من المرسل قبل أي ضغطة.</p>`],
+ ["fac","inbox",98,0,0,"Facilities","facilities@rowad.example","صيانة المكيفات في الدور الثالث","بتكون الصيانة يوم الخميس…","",`<p>الزملاء الكرام،</p><p>بتكون فيه صيانة للمكيفات في الدور الثالث يوم الخميس من ٨ إلى ١٢ الظهر.</p><p>نعتذر عن الإزعاج.</p>`],
+ ["travel","inbox",120,0,0,"Travel Desk","travel@rowad.example","Booking confirmed: RUH → DXB","Your flight on Sunday is confirmed…","",`<p>Dear Yazeed,</p><p>Your business trip is confirmed:</p><p><b>RUH → DXB</b> · Sunday 7:40 AM<br>Hotel: 2 nights</p>`,"ltr"],
+ ["news","inbox",140,0,0,"Rowad Weekly","news@rowad.example","نشرة رواد الأسبوعية 📰","مشاريع جديدة، وترحيب بالموظفين الجدد…","",`<p>أهلًا بكم في نشرة هذا الأسبوع!</p><ul><li>توقيع مشروع جديد مع عميل في جدة</li><li>ترحيب بـ ٤ موظفين جدد</li><li>فعالية الفريق الخميس الجاي 🎳</li></ul>`],
+ ["train","inbox",146,0,0,"Training Platform","lms@rowad.example","Complete your Security Awareness course","You are 23 days overdue 😅…","",`<p>Hi Yazeed,</p><p>You are <b>23 days overdue</b> on the mandatory course:</p><p><b>“Safe Meetings: screen sharing, invites & notifications”</b></p><p><span class="fake">Start course</span></p>`,"ltr"],
+ ["s1","sent",6,0,0,"To: Abdulrahman","abdulrahman@rowad.example","RE: اجتماع الفريق بكرة الساعة ٩","أبشر، بجيب العرض المحدّث…","",`<p>أبشر، بجيب العرض المحدّث إن شاء الله 👍</p>`],
+ ["s2","sent",30,0,0,"To: Noura (Design)","n.alsaud@rowad.example","ملاحظات على التصاميم","حلوة مرة، بس نبي اللون أفتح شوي…","",`<p>حلوة مرة 👌 بس نبي اللون أفتح شوي، والشعار أكبر.</p>`],
+ ["s3","sent",75,0,0,"To: Nexora Procurement","procurement@nexora.example","Quotation – Q1 campaign","Please find our quotation attached…","",`<p>Dear Nexora team,</p><p>Please find our quotation for the Q1 campaign attached.</p><p>Best regards,<br>Yazeed Alqarni · Rowad Solutions</p>`,"ltr"],
+ ["d1","drafts",2,0,0,"Draft","","(no subject)","تذكير لنفسي: أطلب إجازة الأسبوع الجاي","",`<p>تذكير لنفسي: أطلب إجازة الأسبوع الجاي 🏖️</p>`],
+ ["d2","drafts",28,0,0,"Draft","","RE: Campaign Q1 – weekly status","Done with the design tasks, pending…","",`<p>Done with the design tasks, pending the final copy from Fahad.</p>`,"ltr"],
+ ["sp1","spam",9,0,0,"Prize Center","winner@claim-prize.example","🎉 Congratulations! You won an iPhone","Claim your prize within 24 hours…","",`<p>Congratulations!! You have been selected to win a brand new iPhone 🎉</p><p><span class="fake">Claim now</span></p>`,"ltr"],
+ ["sp2","spam",40,0,0,"Delivery Service","notice@deliver-y.example","فشل توصيل شحنتك","ادفع ٥ ريال لإعادة الجدولة…","",`<p>عميلنا العزيز، فشل توصيل شحنتك. ادفع <b>٥ ريال</b> لإعادة الجدولة.</p><p><span class="fake">ادفع الآن</span></p>`]
 ];
+const STAR={mgr:1,noura:1,legal:1};
+const FOLD=[["inbox","📥 Inbox","Primary"],["starred","⭐ Starred","Starred"],["snoozed","🕒 Snoozed","Snoozed"],["sent","➤ Sent","Sent"],["drafts","📝 Drafts","Drafts"],["spam","⚠️ Spam","Spam"],["all","🗄️ All Mail","All Mail"]];
+let FOLDER="inbox";const READ={};
+const byId=id=>L.find(x=>x[0]===id);
+function inF(m,f){return f==="all"?m[1]!=="spam"&&m[1]!=="drafts":f==="starred"?STAR[m[0]]:m[1]===f}
+function renderFolders(){const c=f=>L.filter(m=>m[1]===f&&m[3]&&!READ[m[0]]).length;
+ $("#flist2").innerHTML=FOLD.map(f=>{const n=f[0]==="inbox"?c("inbox"):f[0]==="drafts"?L.filter(m=>m[1]==="drafts").length:0;return`<button class="fl ${f[0]===FOLDER?"on2":""}" data-f="${f[0]}"><span>${f[1]}</span><span>${n||""}</span></button>`}).join("");
+ $("#flist2").querySelectorAll(".fl").forEach(b=>b.onclick=()=>{FOLDER=b.dataset.f;closeDrawer();$("#glist").hidden=false;$("#gread").hidden=true;$("#gview").hidden=true;renderList();topNow()})}
+function renderList(){const rows=L.filter(m=>inF(m,FOLDER));$("#flabel").textContent=FOLD.find(f=>f[0]===FOLDER)[2];$("#gcount").textContent=rows.length?`1–${rows.length} of ${rows.length}`:"0";
+ $("#grows").innerHTML=rows.length?rows.map((m,k)=>{const un=m[3]&&!READ[m[0]],hue=(m[5].charCodeAt(0)*37)%360,tm=m[2]<1?`<span>${new Date(NOW-m[2]*3600000).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</span>`:AGO(m[2]);
+  const att=m[0]==="inv"?`<div class="atts"><span class="att cal">📅 Q4 Budget Review</span></div>`:m[12]?`<div class="atts">${m[12].map(a=>`<span class="att">${a[0]} ${a[1]}</span>`).join("")}</div>`:"";
+  return`<div data-id="${m[0]}" class="gr ${un?"un":""} ${m[0]==="inv"?"go":""}"><span class="ck">☐</span><span class="gst">${STAR[m[0]]?"⭐":"☆"}</span><span class="imp">❯</span><span class="av" style="background:hsl(${hue} 45% 45%)">${m[5].replace("To: ","")[0]}</span><span class="snd">${m[5]}</span><span class="sub">${m[9]?`<span class='lb ${m[9]==="Confidential"?"cf":""}'>${m[9]}</span>`:""}<b dir="auto">${m[7]}</b><span class="sn" dir="auto"> - ${m[8]}</span></span><span class="tm">${tm}</span>${att}</div>`}).join(""):`<p style="padding:40px 16px;color:#5f6368;text-align:center">لا توجد رسائل هنا</p>`;
+ $("#grows").querySelectorAll(".gr").forEach(r=>r.onclick=()=>openMail(r.dataset.id));renderFolders()}
+function openDrawer(){$("#inbox").classList.add("drawer")}function closeDrawer(){$("#inbox").classList.remove("drawer")}
+$("#ham").onclick=openDrawer;$("#dback").onclick=closeDrawer;
 function topNow(){const g=document.querySelector(".gwrap");if(g)g.scrollTop=0;const ap=document.getElementById("app");if(ap)ap.scrollTop=0;window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
-function openMail(i){const m=MAILS[i];$("#glist").hidden=true;$("#gview").hidden=false;document.querySelector(`.gr[data-i="${i}"]`).classList.remove("un");
- $("#gvb").innerHTML=`<h1>${m.s}${m.lb?`<span class="chip">${m.lb}</span>`:""}<span class="chip">البريد الوارد</span></h1><div class="gfrom"><span class="a" style="background:hsl(${i*47%360} 45% 45%)">${m.f[0]}</span><div class="w"><b>${m.f}</b> <span class="tm" dir="ltr">&lt;${m.e}&gt;</span><div class="to2">إلى أنا · ${m.t}</div></div><span class="ic">☆ ↩ ⋮</span></div><div class="gbody" dir="${m.dir||"rtl"}">${m.b}</div>`+(m.att?`<div class="gatts">${m.att.map((a,k)=>`<button class="att" data-k="${k}">${a[0]} ${a[1]}</button>`).join("")}</div>`:"")+`<div class="gacts"><span>↩ رد</span><span>↪ إعادة توجيه</span></div>`;
- $("#gvb").querySelectorAll(".gatts .att").forEach(b=>b.onclick=()=>{const a=m.att[+b.dataset.k];$("#gdt").textContent=a[1];$("#gdb").innerHTML=a[2];$("#gdoc").hidden=false});
+function openMail(id){READ[id]=1;
+ if(id==="inv"){$("#glist").hidden=true;$("#gread").hidden=false;topNow();requestAnimationFrame(topNow);renderFolders();return}
+ const m=byId(id),dir=m[11]||"rtl";$("#glist").hidden=true;$("#gview").hidden=false;
+ $("#gvb").innerHTML=`<h1>${m[7]}${m[9]?`<span class="chip">${m[9]}</span>`:""}</h1><div class="gfrom"><span class="a" style="background:hsl(${(m[5].charCodeAt(0)*37)%360} 45% 45%)">${m[5].replace("To: ","")[0]}</span><div class="w"><b>${m[1]==="sent"||m[1]==="drafts"?ME:m[5]}</b> ${m[6]?`<span class="tm" dir="ltr">&lt;${m[1]==="sent"?"y.alqarni@rowad.example":m[6]}&gt;</span>`:""}<div class="to2">${m[1]==="sent"?"إلى "+m[5].replace("To: ",""):"إلى أنا"} · ${m[2]<1?"الآن":AGO(m[2])}</div></div><span class="ic">${STAR[id]?"⭐":"☆"} ↩ ⋮</span></div>${m[1]==="spam"?`<div class="warn">⚠️ هذه الرسالة في البريد المزعج. لا تضغط على أي رابط فيها.</div>`:""}<div class="gbody" dir="${dir}">${m[10]||`<p>${m[8]}</p>`}</div>`+(m[12]?`<div class="gatts">${m[12].map((a,k)=>`<button class="att" data-k="${k}">${a[0]} ${a[1]}</button>`).join("")}</div>`:"")+`<div class="gacts"><span>↩ رد</span><span>↪ إعادة توجيه</span></div>`;
+ $("#gvb").querySelectorAll(".gatts .att").forEach(b=>b.onclick=()=>{const a=m[12][+b.dataset.k];$("#gdt").textContent=a[1];$("#gdb").innerHTML=a[2];$("#gdoc").hidden=false});
  $("#gvb").querySelectorAll(".fake").forEach(b=>b.onclick=()=>toast("الرابط معطّل في هذي النسخة"));
- topNow();requestAnimationFrame(topNow)}
-document.querySelectorAll(".gr").forEach(r=>{if(r.id!=="go1")r.onclick=()=>openMail(+r.dataset.i)});
-document.querySelectorAll(".gback,.gread .gm-bar span:first-child").forEach(b=>b.onclick=()=>{$("#glist").hidden=false;$("#gread").hidden=true;$("#gview").hidden=true;topNow()});
+ renderFolders();topNow();requestAnimationFrame(topNow)}
+
+document.querySelectorAll(".gback,.gread .gm-bar span:first-child").forEach(b=>b.onclick=()=>{$("#glist").hidden=false;$("#gread").hidden=true;$("#gview").hidden=true;renderList();topNow()});
+renderList();
 $("#gdx").onclick=()=>$("#gdoc").hidden=true;$("#gdoc").onclick=e=>{if(e.target.id==="gdoc")$("#gdoc").hidden=true};
-$("#open").onclick=()=>{tone(520,.08);loadClips();show("#join");scrollTo(0,0)};$("#go").onclick=()=>{tone(520,.1);loadClips();try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}start()};$("#again").onclick=()=>{$("#glist").hidden=false;$("#gread").hidden=true;$("#gview").hidden=true;show("#inbox");scrollTo(0,0)};
+$("#open").onclick=()=>{tone(520,.08);loadClips();show("#join");scrollTo(0,0)};$("#go").onclick=()=>{tone(520,.1);loadClips();try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}start()};$("#again").onclick=()=>{FOLDER="inbox";renderList();$("#glist").hidden=false;$("#gread").hidden=true;$("#gview").hidden=true;show("#inbox");scrollTo(0,0)};
 
 }
 </script>
