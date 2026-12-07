@@ -267,7 +267,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 #meet{padding:0;max-width:none;background:#0b0c0f;position:relative}
-#meet.on{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#meet.on{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0}
 .mh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;font-size:13px;color:#c9ced8;border-bottom:1px solid #1d2028}
 .mh .t{font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .recp{display:flex;align-items:center;gap:6px;background:#2a1215;color:#ff8a95;border-radius:6px;padding:2px 8px;font-size:12px;direction:ltr;flex:none}
@@ -539,7 +539,9 @@ function speak(m){try{if(!VO)pickV();if(!VO)return;speechSynthesis.cancel();cons
 const BUF={},CL=["f1","f2","f3","f4","f5","f6","s1","s2","k1","k2","m1"];let loaded=false;
 function loadClips(){if(loaded)return;loaded=true;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){return}
  CL.forEach(id=>fetch(id+".mp3").then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>actx.decodeAudioData(b,ok,no))).then(d=>{BUF[id]=d}).catch(()=>{}))}
-function clip(id){const b=BUF[id];if(!b||!actx)return false;try{const s=actx.createBufferSource(),g=actx.createGain();g.gain.value=1;s.buffer=b;s.connect(g).connect(actx.destination);s.start();return true}catch(e){return false}}
+const AEL={};function unlockEls(){CL.forEach(id=>{if(AEL[id])return;try{const e=new Audio(id+".mp3");e.preload="auto";e.setAttribute("playsinline","");e.muted=true;AEL[id]=e;const p=e.play();if(p&&p.then)p.then(()=>{e.pause();e.currentTime=0;e.muted=false;e.ok=1}).catch(()=>{e.muted=false})}catch(x){}})}
+function clip(id){const e=AEL[id];if(e&&e.ok){try{e.muted=false;e.currentTime=0;e.play().catch(()=>{});return true}catch(x){}}
+ const b=BUF[id];if(!b||!actx)return false;try{const s=actx.createBufferSource(),g=actx.createGain();g.gain.value=1;s.buffer=b;s.connect(g).connect(actx.destination);s.start();return true}catch(e){return false}}
 let ccT=null;function cc(who,m,id){$("#cc").textContent=m?who+": "+m:"";if(m&&id)clip(id);clearTimeout(ccT);if(m)ccT=setTimeout(()=>{$("#cc").textContent="";$("#self").classList.remove("talk")},((BUF[id]&&BUF[id].duration)||3.5)*1000+700);$("#self").classList.toggle("talk",!!m&&who==="فيصل")}
 function away(v){$("#self").classList.toggle("away",v);$("#selfn").textContent=v?"فيصل · خارج":"فيصل"}
 function prev(who,m){const p=$("#cprev");p.innerHTML=`<b style="color:${C[who]||"#ccc"}">${who}:</b> ${esc(m)}`;p.classList.add("on");clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove("on"),3200)}
@@ -644,7 +646,7 @@ function openMail(id){READ[id]=1;
 document.querySelectorAll(".gback,.gread .gm-bar span:first-child").forEach(b=>b.onclick=()=>{$("#glist").hidden=false;$("#gread").hidden=true;$("#gview").hidden=true;renderList();topNow()});
 renderList();
 $("#gdx").onclick=()=>$("#gdoc").hidden=true;$("#gdoc").onclick=e=>{if(e.target.id==="gdoc")$("#gdoc").hidden=true};
-$("#open").onclick=()=>{tone(520,.08);loadClips();show("#join");scrollTo(0,0)};$("#go").onclick=()=>{tone(520,.1);loadClips();try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}start()};$("#again").onclick=()=>{FOLDER="inbox";renderList();$("#glist").hidden=false;$("#gread").hidden=true;$("#gview").hidden=true;show("#inbox");scrollTo(0,0)};
+$("#open").onclick=()=>{tone(520,.08);loadClips();show("#join");scrollTo(0,0)};$("#go").onclick=()=>{unlockEls();tone(520,.1);loadClips();try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}start()};$("#again").onclick=()=>{FOLDER="inbox";renderList();$("#glist").hidden=false;$("#gread").hidden=true;$("#gview").hidden=true;show("#inbox");scrollTo(0,0)};
 
 }
 </script>
