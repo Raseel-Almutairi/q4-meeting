@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1014">
+<meta name="description" content="وصلك إيميل ما كان المفروض يوصلك. وفيه رابط اجتماع شغّال الحين.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raseel-almutairi.github.io/q4-meeting/">
+<meta property="og:title" content="سري · لا يُعاد توجيهه">
+<meta property="og:description" content="وصلك إيميل ما كان المفروض يوصلك. وفيه رابط اجتماع شغّال الحين.">
+<meta property="og:image" content="https://raseel-almutairi.github.io/q4-meeting/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سري · لا يُعاد توجيهه">
+<meta name="twitter:description" content="وصلك إيميل ما كان المفروض يوصلك. وفيه رابط اجتماع شغّال الحين.">
+<meta name="twitter:image" content="https://raseel-almutairi.github.io/q4-meeting/preview.jpg">
 <title>سري · لا يُعاد توجيهه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,10 +31,22 @@ html,body{overflow-x:hidden;max-width:100%;-webkit-text-size-adjust:100%}
 body.light{background:#fff}
 button{font:inherit;color:inherit;cursor:pointer}
 .scr{display:none;min-height:100vh;max-width:520px;margin:0 auto;padding:14px 14px 24px}.scr.on{display:block}
+
+@media (min-width:600px){
+ html,body{height:100%;overflow:hidden}
+ body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#1a2030,#05060a 70%)}
+ body.light{background:radial-gradient(ellipse at 50% 30%,#1a2030,#05060a 70%)}
+ #app{width:410px;height:min(860px,94vh);border-radius:44px;border:11px solid #1c1f27;box-shadow:0 30px 80px #000c,0 0 0 1px #2c313c;overflow-y:auto;overflow-x:hidden;position:relative;transform:translateZ(0);background:var(--bg);scrollbar-width:none}
+ #app::-webkit-scrollbar{display:none}
+ #app .scr{min-height:100%}
+ #meet.on{height:100%!important}
+ .sheet{position:absolute}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="app">
 
 <style>
 #intro{display:none;flex-direction:column;align-items:center;padding:28px 14px;background:radial-gradient(ellipse at 50% 0%,#2a3350 0%,#0e1014 70%)}
@@ -141,7 +164,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes dn{from{transform:translateY(-24px);opacity:0}}
 .cc{margin:8px auto 0;max-width:94%;text-align:center;background:#000;color:#fff;font-size:13px;border-radius:6px;padding:4px 10px;min-height:28px}
 .cc:empty{visibility:hidden}
-.self{position:absolute;top:8px;inset-inline-start:12px;width:84px;aspect-ratio:4/3;border-radius:8px;background:#22262f;border:1px solid #333a46;display:grid;place-items:center;z-index:7;font-size:11px;color:#c9ced8;text-align:center}
+.self-old{position:absolute;top:8px;inset-inline-start:12px;width:84px;aspect-ratio:4/3;border-radius:8px;background:#22262f;border:1px solid #333a46;display:grid;place-items:center;z-index:7;font-size:11px;color:#c9ced8;text-align:center}
 .self .av{width:30px;height:30px;border-radius:50%;background:#c0392b;color:#fff;display:grid;place-items:center;font-weight:600;margin:0 auto 2px}
 .self.talk{outline:2px solid #38d39f}.self.away .av{background:#333a46;color:#777}
 .black{position:absolute;inset:0;background:#0b0c0f;z-index:9;display:grid;place-items:center;text-align:center;color:#8a93a3;font-size:13px}
@@ -173,17 +196,35 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fr small{display:block;color:#8a93a3;font-size:12px}
 #vb table{width:100%;border-collapse:collapse;font-size:12px}#vb td,#vb th{border:1px solid #dde;padding:4px 6px;text-align:start}#vb th{background:#eef5f0}
 .sec{font-size:13px;color:#8a93a3;margin:22px 0 4px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px 10px 4px}
+.tile{background:#1a1d24;border:1px solid #252a34;border-radius:10px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#c9ced8;transition:outline-color .2s;outline:2px solid transparent}
+.tile .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:13px}
+.tile.more .av{background:#2a2f3a;font-size:12px}
+.tile.talk{outline-color:#38d39f}.tile.away .av{opacity:.25}.tile.away span{color:#ff8a95}
+#meet .main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:4px 10px 8px;justify-content:flex-start}
+#meet .sharebar{padding:0;font-size:12px}
+#meet .cc{margin:0 auto}
+.feed{flex:1;min-height:70px;background:#13161c;border:1px solid #20242d;border-radius:12px;padding:8px 10px;text-align:start;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;color:#e6e9ef}
+.feed .fh{font-size:11.5px;color:#8a93a3;margin-bottom:auto}
+#fl div{font-size:13.5px;padding:2px 0;animation:dn .3s}#fl b{font-weight:600;margin-inline-end:4px}
 .cprev{position:absolute;bottom:74px;inset-inline:12px;background:#1e222b;border:1px solid #2f3644;color:#e6e9ef;border-radius:12px;padding:8px 12px;font-size:14px;text-align:start;z-index:12;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.cprev.on{opacity:1;transform:none;pointer-events:auto}
 .rx{position:absolute;bottom:64px;inset-inline:0;margin:auto;width:max-content;display:none;gap:4px;background:#232834;border-radius:99px;padding:6px 10px;z-index:15}
 .rx.on{display:flex}.rx button{background:none;border:0;font-size:24px;min-width:40px;min-height:40px}
 </style>
 <section id="meet" class="scr">
   <div class="mh"><span class="t">مراجعة ميزانية الربع الرابع</span><span class="recp"><b></b>REC <span id="el">14:02</span></span></div>
-  <div class="sharebar"><span>🖥️ فيصل القحطاني يعرض شاشته</span><span>👥 ١٢</span></div>
+  <div class="strip" id="strip">
+    <div class="tile talk" id="self"><div class="av" style="background:#c0392b">ف</div><span id="selfn">فيصل</span></div>
+    <div class="tile" data-n="سارة"><div class="av" style="background:#8e44ad">س</div><span>سارة</span></div>
+    <div class="tile" data-n="خالد"><div class="av" style="background:#16a085">خ</div><span>خالد</span></div>
+    <div class="tile" data-n="منى"><div class="av" style="background:#d35400">م</div><span>منى</span></div>
+    <div class="tile more"><div class="av">+٨</div><span>آخرين</span></div>
+  </div>
   <div class="main" id="main">
-    <div class="self talk" id="self"><div><div class="av">ف</div><span id="selfn">فيصل</span></div></div>
+    <div class="sharebar"><span>🖥️ فيصل يعرض شاشته</span><span>👥 ١٢</span></div>
     <div class="stage" id="stage"><div class="mbar"><span>Keynote</span><span id="mclk"></span></div><div class="view" id="view"></div></div>
     <div class="cc" id="cc"></div>
+    <button class="feed" id="feed" aria-label="الدردشة"><span class="fh">💬 الدردشة</span><div id="fl"></div></button>
   </div>
   <button class="cprev" id="cprev"></button>
   <div class="rx" id="rx"><button>👍</button><button>😂</button><button>😬</button><button>👀</button><button>🙈</button></div>
@@ -257,6 +298,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"⌄";color:
   <p class="tiny" style="margin-top:14px">فيصل ونكسورا وكل البيانات خيالية. ما انحفظ ولا انرسل أي شي من جهازك.</p>
 </section>
 
+</div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -357,11 +399,12 @@ let ccT=null;function cc(who,m,id){$("#cc").textContent=m?who+": "+m:"";if(m&&id
 function away(v){$("#self").classList.toggle("away",v);$("#selfn").textContent=v?"فيصل · خارج":"فيصل"}
 function prev(who,m){const p=$("#cprev");p.innerHTML=`<b style="color:${C[who]||"#ccc"}">${who}:</b> ${esc(m)}`;p.classList.add("on");clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove("on"),3200)}
 function chat(who,m,mine){const d=document.createElement("div");if(mine)d.className="mine";d.innerHTML=`<b style="color:${C[who]}">${who}:</b>${esc(m)}`;$("#msgs").append(d);$("#msgs").scrollTop=1e5;
- if(!$("#sheet").classList.contains("on")&&!mine){unread++;$("#bdg").textContent=unread;tone(700,.09,.03);prev(who,m)}}
+ {const f=document.createElement("div");f.innerHTML=`<b style="color:${C[who]||"#ccc"}">${who}:</b>${esc(m)}`;$("#fl").append(f);while($("#fl").children.length>4)$("#fl").firstChild.remove();const tl=document.querySelector(`.tile[data-n="${who}"]`);if(tl){tl.classList.add("talk");setTimeout(()=>tl.classList.remove("talk"),2200)}}
+ if(!$("#sheet").classList.contains("on")&&!mine){unread++;$("#bdg").textContent=unread;tone(700,.09,.03)}}
 function notif(id,from,text,ttl){const n=document.createElement("div");n.className="nt";n.innerHTML=`<b>${from}</b>${text}`;$("#stage").append(n);seen(id);tone(1046,.12,.04);setTimeout(()=>tone(1318,.15,.035),110);setTimeout(()=>n.remove(),ttl*1000)}
 function tick(){t=Math.floor(el());const m=14*60+2+t;$("#el").textContent=Math.floor(m/60)+":"+String(m%60).padStart(2,"0")}
 function stopAll(){clearInterval(timer);TT.forEach(clearTimeout);TT=[];ambOff()}
-function start(){ended=false;t=0;unread=0;SEEN.length=0;FOUND.length=0;TAKEN.length=0;$("#msgs").innerHTML="";
+function start(){ended=false;t=0;unread=0;SEEN.length=0;FOUND.length=0;TAKEN.length=0;$("#msgs").innerHTML="";$("#fl").innerHTML="";
  [["ماجد","للي ما يقدر يفتح ملف الميزانية: كلمة المرور <bdi dir=\"ltr\">Q4-Nexora!</bdi>"],["سارة","رفعت مسودة عرض مدار في الملفات، لا تطلع برا 🙏"],["خالد","تم 👍"]].forEach(m=>{const d=document.createElement("div");d.className="old";d.dataset.who=m[0];d.innerHTML=`<b style="color:#8a93a3">${m[0]}:</b>${m[1]} <small style="color:#5d6573">· قبل ما تنضم · اضغط للنسخ</small>`;$("#msgs").append(d)});$("#bdg").textContent="";away(false);cc("","");
  document.querySelectorAll(".nt,.black").forEach(e=>e.remove());view(SLIDE,"Keynote");show("#meet");stopAll();t0=Date.now();ambOn();TL.forEach(x=>TT.push(setTimeout(x[1],x[0]*1000)));timer=setInterval(tick,500)}
 function end(){if(ended)return;ended=true;stopAll();cc("","");
@@ -375,11 +418,11 @@ function reveal(){document.querySelectorAll(".sheet").forEach(x=>x.classList.rem
  $("#list3").innerHTML=TAKEN.length?TAKEN.map(x=>`<div class="it"><span class="k">${x[0]==="pw"?"🔑":x[0]==="emails"?"📇":"⬇️"}</span><h3>${x[1]}</h3><p>${x[0]==="pw"?"صارت في جهازك.":x[0]==="emails"?"واحد منها يكفي لرسالة تصيّد باسم المدير.":"محد منعك ومحد انتبه."}</p></div>`).join(""):`<p style="color:var(--mute);font-size:14px;margin:0 0 12px">ما أخذت شي… بس كان تقدر: الملفات تنزل بضغطة، والدردشة فيها كلمة مرور.</p>`;
  show("#rev");scrollTo(0,0)}
 const fi=n=>n.toLocaleString("ar-SA");
-function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");document.body.classList.toggle("light",id==="#inbox")}
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");document.body.classList.toggle("light",id==="#inbox");const ap=document.getElementById("app");if(ap)ap.scrollTop=0}
 const REPLY={"أحد يقوله 😅":["خالد","اتصلت عليه ما رد 🤷‍♂️"],"الشاشة لسه مشتركة":["منى","ندري 😂 محد يعرف يوقفها غيره"],"صوّرتها 😂":["سارة","لا تنشرها تكفى 😭"]};
 function send(m){if(!m.trim())return;chat("أنت",m,true);const r=REPLY[m]||[["خالد","😂😂"],["منى","صادق"],["سارة","هههه"]][Math.floor(Math.random()*3)];setTimeout(()=>chat(r[0],r[1]),1400)}
 $("#msgs").onclick=async e=>{const d=e.target.closest(".old");if(!d)return;const txt=d.textContent.split("·")[0];try{await navigator.clipboard.writeText(txt)}catch(x){}toast("تم نسخ الرسالة");if(d.dataset.who==="ماجد")take("pw","نسخت كلمة مرور ملف الميزانية")};
-$("#cprev").onclick=()=>$("#bchat").click();
+$("#feed").onclick=()=>$("#bchat").click();
 $("#qr").onclick=e=>{if(e.target.tagName==="BUTTON")send(e.target.textContent)};
 $("#cf").onsubmit=e=>{e.preventDefault();send($("#ci").value);$("#ci").value=""};
 $("#bchat").onclick=()=>{openSheet("#sheet");unread=0;$("#bdg").textContent="";found("chatpw")};
